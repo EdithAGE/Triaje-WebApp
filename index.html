@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGTH - Gestión de Triaje</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+    <div class="integrantes">
+        Edith Aldana Gonzales<br>
+        Adelyn Orellana
+    </div>
+    
+    <h1>Hospital de Especialidades - Triaje</h1>
+    <nav>
+        <button onclick="navegar('ver')">Ver Pacientes</button>
+        <button onclick="navegar('registro')">Nuevo Registro</button>
+    </nav>
+</header>
+    <main id="app">
+        <section id="vista-ver">
+            <h2>Tablero de Control de Emergencias</h2>
+            <div id="contenedor-pacientes" class="grid-pacientes">
+                <p>Cargando datos del servidor...</p>
+            </div>
+        </section>
+
+        <section id="vista-registro" style="display:none;">
+            <h2>Registro de Nuevo Ingreso</h2>
+            <form id="form-registro">
+                <div class="campo">
+                    <label>Nombre Completo:</label>
+                    <input type="text" id="nombre" required placeholder="Ej. Juan Pérez">
+                </div>
+                <div class="campo">
+                    <label>Síntomas:</label>
+                    <textarea id="sintomas" required placeholder="Describa el cuadro clínico"></textarea>
+                </div>
+                <div class="campo">
+                    <label>Nivel de Gravedad (1-5):</label>
+                    <input type="number" id="gravedad" min="1" max="5" required>
+                </div>
+                <div class="campo">
+                    <label>Carnet del Médico:</label>
+                    <input type="text" id="carnet" required placeholder="Ej. MED-1010">
+                </div>
+                <button type="submit" class="btn-guardar">Registrar Paciente</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
